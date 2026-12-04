@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SimaticMl.Toolkit</RootNamespace>
+    <Description>Zero-dependency .NET 8 generator for Siemens TIA Portal V17-V20 artifacts: SimaticML LAD FC XML (FlgNet/v5), PLC Tag Tables, Watch Tables, SCL Data Blocks, and Excel-free WinCC RT Professional HMI Tag .xlsx workbooks (TIA_Version=1.7 OpenXML).</Description>
+  </PropertyGroup>
+</Project>

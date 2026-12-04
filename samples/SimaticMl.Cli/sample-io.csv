@@ -1,0 +1,13 @@
+TagName;Direction;DataType;Group;Comment
+Emergency_Stop_OK;Input;Bool;Safety;Safety relay healthy feedback
+Conveyor_01_Start_PB;Input;Bool;Line_A;Conveyor 01 local start pushbutton
+Conveyor_01_Stop_PB;Input;Bool;Line_A;Conveyor 01 local stop pushbutton (NC)
+Conveyor_01_Thermal_OK;Input;Bool;Line_A;Conveyor 01 motor overload relay OK
+Conveyor_01_Run_Cmd;Output;Bool;Line_A;Conveyor 01 contactor command
+Pump_01_Start_PB;Input;Bool;Fluid;Feed pump 01 start pushbutton
+Pump_01_Level_OK;Input;Bool;Fluid;Suction tank level interlock healthy
+Pump_01_Run_Cmd;Output;Bool;Fluid;Feed pump 01 contactor command
+Valve_Inlet_Open_Cmd;Output;Bool;Fluid;Inlet solenoid valve command
+Auto_Mode_Active;MarkerBit;Bool;Control;Plant automatic mode latch
+Tank_Level_Pct;MarkerDWord;Real;Process;Main tank level percentage (0-100%)
+Line_Status_Word;MarkerWord;Word;Process;Line A packed status word
