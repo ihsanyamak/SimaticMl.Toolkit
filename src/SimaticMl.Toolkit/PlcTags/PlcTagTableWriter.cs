@@ -19,6 +19,8 @@ public sealed class PlcAddressAllocator
 {
     private int _inByte, _inBit;
     private int _outByte, _outBit;
+    private int _iwByte;
+    private int _qwByte;
     private int _mByte, _mBit;
     private int _mwByte;
     private int _mdByte;
@@ -28,10 +30,14 @@ public sealed class PlcAddressAllocator
         int startOutputByte = 0,
         int startMarkerBitByte = 100,
         int startMarkerWordByte = 500,
-        int startMarkerDWordByte = 2000)
+        int startMarkerDWordByte = 2000,
+        int startInputWordByte = 64,
+        int startOutputWordByte = 64)
     {
         _inByte = startInputByte;
         _outByte = startOutputByte;
+        _iwByte = startInputWordByte;
+        _qwByte = startOutputWordByte;
         _mByte = startMarkerBitByte;
         _mwByte = startMarkerWordByte;
         _mdByte = startMarkerDWordByte;
@@ -40,6 +46,22 @@ public sealed class PlcAddressAllocator
     public string NextInputBit() => AllocBit("I", ref _inByte, ref _inBit);
     public string NextOutputBit() => AllocBit("Q", ref _outByte, ref _outBit);
     public string NextMarkerBit() => AllocBit("M", ref _mByte, ref _mBit);
+
+    public string NextInputWord()
+    {
+        if (_iwByte % 2 != 0) _iwByte++;
+        var addr = $"%IW{_iwByte}";
+        _iwByte += 2;
+        return addr;
+    }
+
+    public string NextOutputWord()
+    {
+        if (_qwByte % 2 != 0) _qwByte++;
+        var addr = $"%QW{_qwByte}";
+        _qwByte += 2;
+        return addr;
+    }
 
     public string NextMarkerWord()
     {

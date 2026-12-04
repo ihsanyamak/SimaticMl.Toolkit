@@ -289,7 +289,7 @@ public sealed class SimaticLadFcBuilder
         int sliceIdx = clean.IndexOf(".%", StringComparison.Ordinal);
         if (sliceIdx > 0)
         {
-            slice = clean[(sliceIdx + 2)..].Trim('"');
+            slice = clean[(sliceIdx + 2)..].Trim('"').ToLowerInvariant();
             clean = clean[..sliceIdx];
         }
 

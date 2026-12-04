@@ -29,6 +29,9 @@ public class SimaticMlTests
         Assert.Equal("%I1.1", inputs[9]);
 
         Assert.Equal("%Q2.0", alloc.NextOutputBit());
+        Assert.Equal("%IW64", alloc.NextInputWord());
+        Assert.Equal("%IW66", alloc.NextInputWord());
+        Assert.Equal("%QW64", alloc.NextOutputWord());
         Assert.Equal("%M10.0", alloc.NextMarkerBit());
         Assert.Equal("%MW102", alloc.NextMarkerWord());
         Assert.Equal("%MW104", alloc.NextMarkerWord());
@@ -75,7 +78,10 @@ public class SimaticMlTests
         var table = doc.Root!.Element("SW.WatchAndForceTables.PlcWatchTable");
         Assert.NotNull(table);
         Assert.Equal("Watch_Test", table!.Element("AttributeList")!.Element("Name")!.Value);
-        Assert.Equal(2, table.Descendants("SW.WatchAndForceTables.PlcWatchTableEntry").Count());
+        var xmlEntries = table.Descendants("SW.WatchAndForceTables.PlcWatchTableEntry").ToList();
+        Assert.Equal(2, xmlEntries.Count);
+        Assert.Equal("Bool", xmlEntries[0].Element("AttributeList")!.Element("DisplayFormat")!.Value);
+        Assert.Equal("Floating-point", xmlEntries[1].Element("AttributeList")!.Element("DisplayFormat")!.Value);
 
         var csv = WatchTableWriter.WriteTiaPortalCsv(entries);
         Assert.Contains("Operand;Display format;Modify value;Comment", csv);
@@ -149,12 +155,12 @@ public class SimaticMlTests
             }
         }
 
-        // Verify OR cardinality = 2 and Bit-Slice SliceAccessModifier="X3"
+        // Verify OR cardinality = 2 and Bit-Slice SliceAccessModifier="x3" (lowercase per TIA Portal XSD)
         var orPart = flgNets[0].Descendants(FlgNetV5 + "Part").Single(p => p.Attribute("Name")?.Value == "O");
         Assert.Equal("2", orPart.Element(FlgNetV5 + "TemplateValue")?.Value);
 
         var sliceComponent = flgNets[0].Descendants(FlgNetV5 + "Component")
-            .Single(c => c.Attribute("SliceAccessModifier")?.Value == "X3");
+            .Single(c => c.Attribute("SliceAccessModifier")?.Value == "x3");
         Assert.Equal("Status", sliceComponent.Attribute("Name")?.Value);
 
         // Verify negated contact and coil kinds

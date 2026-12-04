@@ -39,14 +39,17 @@ foreach (var line in File.ReadLines(csvPath).Skip(1))
     var group = cols[3].Trim();
     var comment = cols[4].Trim();
 
+    bool isBool = dataType.Equals("Bool", StringComparison.OrdinalIgnoreCase);
     var address = dir.ToLowerInvariant() switch
     {
-        "input" => allocator.NextInputBit(),
-        "output" => allocator.NextOutputBit(),
+        "input" => isBool ? allocator.NextInputBit() : allocator.NextInputWord(),
+        "inputword" => allocator.NextInputWord(),
+        "output" => isBool ? allocator.NextOutputBit() : allocator.NextOutputWord(),
+        "outputword" => allocator.NextOutputWord(),
         "markerbit" => allocator.NextMarkerBit(),
         "markerword" => allocator.NextMarkerWord(),
         "markerdword" => allocator.NextMarkerDWord(),
-        _ => allocator.NextMarkerBit()
+        _ => isBool ? allocator.NextMarkerBit() : allocator.NextMarkerWord()
     };
 
     plcTags.Add(new SimaticPlcTag(name, dataType, address, comment, TableName: $"Tags_{group}"));

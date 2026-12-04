@@ -59,7 +59,7 @@ Generated `<FlgNet>` excerpt (TIA Portal Openness `FlgNet/v5`):
     <Access Scope="GlobalVariable" UId="22">
       <Symbol>
         <Component Name="DB_Process" />
-        <Component Name="StatusWord" SliceAccessModifier="X0" />
+        <Component Name="StatusWord" SliceAccessModifier="x0" />
       </Symbol>
     </Access>
     <Part Name="Contact" UId="23"><Negated Name="operand" /></Part>

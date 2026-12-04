@@ -38,6 +38,8 @@ public static class WatchTableWriter
         {
             sb.AppendLine($@"      <SW.WatchAndForceTables.PlcWatchTableEntry ID=""{id++}"" CompositionName=""Entries"">");
             sb.AppendLine(@"        <AttributeList>");
+            if (!string.IsNullOrWhiteSpace(entry.DisplayFormat))
+                sb.AppendLine($@"          <DisplayFormat>{XmlEscaper.Escape(entry.DisplayFormat)}</DisplayFormat>");
             sb.AppendLine($@"          <Name>{XmlEscaper.Escape(entry.Operand)}</Name>");
             sb.AppendLine(@"        </AttributeList>");
 
